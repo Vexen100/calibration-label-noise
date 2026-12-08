@@ -1,0 +1,169 @@
+table,group,measure,value
+2,Online Shoppers,Записей,12330
+2,Online Shoppers,n₊,1908
+2,Online Shoppers,"π, %",15.47
+2,Online Shoppers,Групп,12205
+2,Credit Default,Записей,30000
+2,Credit Default,n₊,6636
+2,Credit Default,"π, %",22.12
+2,Credit Default,Групп,30000
+2,Diabetes 130,Записей,99343
+2,Diabetes 130,n₊,11314
+2,Diabetes 130,"π, %",11.39
+2,Diabetes 130,Групп,69990
+4,Online Shoppers,Мин. положит. CAL,355
+4,Online Shoppers,Мин. положит. TEST,345
+4,Online Shoppers,"CAL исход., %",15.68
+4,Online Shoppers,"CAL инв., ожид., %",22.55
+4,Online Shoppers,"CAL инв., наблюд., %",22.50
+4,Credit Default,Мин. положит. CAL,1292
+4,Credit Default,Мин. положит. TEST,1223
+4,Credit Default,"CAL исход., %",22.13
+4,Credit Default,"CAL инв., ожид., %",27.71
+4,Credit Default,"CAL инв., наблюд., %",27.66
+4,Diabetes 130,Мин. положит. CAL,2165
+4,Diabetes 130,Мин. положит. TEST,2213
+4,Diabetes 130,"CAL исход., %",11.25
+4,Diabetes 130,"CAL инв., ожид., %",19.00
+4,Diabetes 130,"CAL инв., наблюд., %",18.97
+5,None,NLL сырой,0.394056
+5,None,NLL исход. CAL,0.392511
+5,None,NLL инверсия,0.413892
+5,None,BS исход. CAL,0.118780
+5,None,BS инверсия,0.124532
+5,CW,NLL сырой,0.599288
+5,CW,NLL исход. CAL,0.392708
+5,CW,NLL инверсия,0.414144
+5,CW,BS исход. CAL,0.118797
+5,CW,BS инверсия,0.124641
+5,SMOTENC,NLL сырой,0.534307
+5,SMOTENC,NLL исход. CAL,0.398998
+5,SMOTENC,NLL инверсия,0.419269
+5,SMOTENC,BS исход. CAL,0.120508
+5,SMOTENC,BS инверсия,0.126317
+5,"D NLL, нат/запись",None,+0.021381
+5,"D NLL, нат/запись",CW,+0.021436
+5,"D NLL, нат/запись",SMOTENC,+0.020271
+5,"D BS, безразм.",None,+0.0057524
+5,"D BS, безразм.",CW,+0.0058441
+5,"D BS, безразм.",SMOTENC,+0.0058092
+5,"I NLL vs None, нат/запись",None,0
+5,"I NLL vs None, нат/запись",CW,+0.000055
+5,"I NLL vs None, нат/запись",SMOTENC,-0.001110
+5,"I BS vs None, безразм.",None,0
+5,"I BS vs None, безразм.",CW,+0.0000917
+5,"I BS vs None, безразм.",SMOTENC,+0.0000568
+5,NLL после инверсии: метод − None,None,0
+5,NLL после инверсии: метод − None,CW,+0.000252
+5,NLL после инверсии: метод − None,SMOTENC,+0.005377
+5,BS после инверсии: метод − None,None,0
+5,BS после инверсии: метод − None,CW,+0.000109
+5,BS после инверсии: метод − None,SMOTENC,+0.001784
+6,None,NLL инв. < конст. TRAIN,54/90
+6,None,BS инв. < конст. TRAIN,52/90
+6,None,NLL исход. < сырого,19/30
+6,None,NLL инв. < сырого,0/90
+6,CW,NLL инв. < конст. TRAIN,53/90
+6,CW,BS инв. < конст. TRAIN,52/90
+6,CW,NLL исход. < сырого,30/30
+6,CW,NLL инв. < сырого,90/90
+6,SMOTENC,NLL инв. < конст. TRAIN,42/90
+6,SMOTENC,BS инв. < конст. TRAIN,41/90
+6,SMOTENC,NLL исход. < сырого,30/30
+6,SMOTENC,NLL инв. < сырого,60/90
+6,NLL: сырой прогноз,None,+0.019836
+6,NLL: сырой прогноз,CW,-0.185144
+6,NLL: сырой прогноз,SMOTENC,-0.115038
+6,NLL: константа TRAIN,None,-0.023564
+6,NLL: константа TRAIN,CW,-0.023311
+6,NLL: константа TRAIN,SMOTENC,-0.018186
+7,Источник: Online Shoppers,n,30
+7,Источник: Online Shoppers,D NLL None,22.421
+7,Источник: Online Shoppers,D NLL SMOTENC,20.867
+7,Источник: Online Shoppers,I(NLL),-1.553
+7,Источник: Online Shoppers,SD I(NLL),1.915
+7,Источник: Online Shoppers,I(BS),0.0069
+7,Источник: Credit Default,n,30
+7,Источник: Credit Default,D NLL None,18.405
+7,Источник: Credit Default,D NLL SMOTENC,18.031
+7,Источник: Credit Default,I(NLL),-0.374
+7,Источник: Credit Default,SD I(NLL),0.794
+7,Источник: Credit Default,I(BS),0.2166
+7,Источник: Diabetes 130,n,30
+7,Источник: Diabetes 130,D NLL None,23.317
+7,Источник: Diabetes 130,D NLL SMOTENC,21.914
+7,Источник: Diabetes 130,I(NLL),-1.403
+7,Источник: Diabetes 130,SD I(NLL),0.823
+7,Источник: Diabetes 130,I(BS),-0.0532
+7,Модель: LR,n,45
+7,Модель: LR,D NLL None,21.113
+7,Модель: LR,D NLL SMOTENC,19.733
+7,Модель: LR,I(NLL),-1.380
+7,Модель: LR,SD I(NLL),1.495
+7,Модель: LR,I(BS),0.2189
+7,Модель: LightGBM,n,45
+7,Модель: LightGBM,D NLL None,21.649
+7,Модель: LightGBM,D NLL SMOTENC,20.808
+7,Модель: LightGBM,I(NLL),-0.841
+7,Модель: LightGBM,SD I(NLL),1.208
+7,Модель: LightGBM,I(BS),-0.1053
+7,Все источники,n,90
+7,Все источники,D NLL None,21.381
+7,Все источники,D NLL SMOTENC,20.271
+7,Все источники,I(NLL),-1.110
+7,Все источники,SD I(NLL),1.378
+7,Все источники,I(BS),0.0568
+7,Online Shoppers / LR,n,15
+7,Online Shoppers / LR,I(NLL),-1.904
+7,Online Shoppers / LR,SD I(NLL),2.067
+7,Online Shoppers / LR,I(NLL)<0из 15,12/15
+7,Online Shoppers / LR,I(BS),+0.153
+7,Online Shoppers / LR,I(BS)<0из 15,3/15
+7,Online Shoppers / LightGBM,n,15
+7,Online Shoppers / LightGBM,I(NLL),-1.203
+7,Online Shoppers / LightGBM,SD I(NLL),1.750
+7,Online Shoppers / LightGBM,I(NLL)<0из 15,11/15
+7,Online Shoppers / LightGBM,I(BS),-0.140
+7,Online Shoppers / LightGBM,I(BS)<0из 15,10/15
+7,Credit Default / LR,n,15
+7,Credit Default / LR,I(NLL),-0.144
+7,Credit Default / LR,SD I(NLL),0.406
+7,Credit Default / LR,I(NLL)<0из 15,11/15
+7,Credit Default / LR,I(BS),+0.548
+7,Credit Default / LR,I(BS)<0из 15,0/15
+7,Credit Default / LightGBM,n,15
+7,Credit Default / LightGBM,I(NLL),-0.604
+7,Credit Default / LightGBM,SD I(NLL),1.014
+7,Credit Default / LightGBM,I(NLL)<0из 15,10/15
+7,Credit Default / LightGBM,I(BS),-0.114
+7,Credit Default / LightGBM,I(BS)<0из 15,9/15
+7,Diabetes 130 / LR,n,15
+7,Diabetes 130 / LR,I(NLL),-2.091
+7,Diabetes 130 / LR,SD I(NLL),0.339
+7,Diabetes 130 / LR,I(NLL)<0из 15,15/15
+7,Diabetes 130 / LR,I(BS),-0.044
+7,Diabetes 130 / LR,I(BS)<0из 15,9/15
+7,Diabetes 130 / LightGBM,n,15
+7,Diabetes 130 / LightGBM,I(NLL),-0.716
+7,Diabetes 130 / LightGBM,SD I(NLL),0.525
+7,Diabetes 130 / LightGBM,I(NLL)<0из 15,14/15
+7,Diabetes 130 / LightGBM,I(BS),-0.062
+7,Diabetes 130 / LightGBM,I(BS)<0из 15,12/15
+8,None,ECE10 исход. CAL,0.01337
+8,None,ECE10 инв. CAL,0.07495
+8,None,ECE5 исход. CAL,0.01063
+8,None,ECE5 инв. CAL,0.07430
+8,None,Среднее|b|инв. CAL,0.06764
+8,None,"R, %",90.3
+8,CW,ECE10 исход. CAL,0.01393
+8,CW,ECE10 инв. CAL,0.07550
+8,CW,ECE5 исход. CAL,0.01142
+8,CW,ECE5 инв. CAL,0.07450
+8,CW,Среднее|b|инв. CAL,0.06762
+8,CW,"R, %",89.6
+8,SMOTENC,ECE10 исход. CAL,0.01351
+8,SMOTENC,ECE10 инв. CAL,0.07501
+8,SMOTENC,ECE5 исход. CAL,0.01102
+8,SMOTENC,ECE5 инв. CAL,0.07401
+8,SMOTENC,Среднее|b|инв. CAL,0.06728
+8,SMOTENC,"R, %",89.7

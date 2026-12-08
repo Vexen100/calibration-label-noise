@@ -1,0 +1,52 @@
+{
+  "partitions": {
+    "train_share": 0.6,
+    "calibration_share": 0.2,
+    "test_share": 0.2,
+    "repetitions": 5,
+    "group_aware": true
+  },
+  "calibration": {
+    "label_flip_fraction": 0.1,
+    "mask_count": 3,
+    "fixed_count": "(n_cal+5)//10",
+    "shared_masks": true,
+    "clipping_epsilon": 1e-06,
+    "model": "LogisticRegression",
+    "C": 1,
+    "solver": "lbfgs",
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "tol": 1e-06,
+    "fit_intercept": true
+  },
+  "logistic_regression": {
+    "C": 1,
+    "solver": "lbfgs",
+    "l1_ratio": 0.0,
+    "max_iter": 10000,
+    "tol": 1e-06,
+    "fit_intercept": true
+  },
+  "lightgbm": {
+    "objective": "binary",
+    "boosting_type": "gbdt",
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "n_jobs": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "early_stopping": false,
+    "verbosity": -1
+  },
+  "smotenc": {
+    "k_neighbors": 5,
+    "sampling_strategy": 1.0,
+    "before_one_hot": true
+  },
+  "class_weights": "n/(2*n_class)"
+}

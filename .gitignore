@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.zip
+*.pkl
+*.joblib
+*.log
+/raw_data/
+/private/

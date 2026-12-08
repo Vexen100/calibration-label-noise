@@ -1,0 +1,5 @@
+excluded_dataset,mean_I_NLL_nats_per_record,mean_I_BS
+None,-0.0011103,0.0000568
+Online Shoppers,-0.0008888,0.0000817
+Credit Default,-0.0014784,-0.0000231
+Diabetes 130,-0.0009637,0.0001118

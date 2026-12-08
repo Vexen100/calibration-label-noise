@@ -1,0 +1,12 @@
+metric,scale,left,right,count
+nll,1000,-inf,-3,8
+nll,1000,-3,-2,10
+nll,1000,-2,-1,24
+nll,1000,-1,0,31
+nll,1000,0,inf,17
+brier,1000,-inf,-0.4,9
+brier,1000,-0.4,-0.2,5
+brier,1000,-0.2,0,29
+brier,1000,0,0.2,18
+brier,1000,0.2,0.4,12
+brier,1000,0.4,inf,17
