@@ -1,0 +1,25 @@
+dataset,learner,metric,condition,n,mean_gap_times_1000
+Online Shoppers,LR,nll,original,5,9.130054400
+Online Shoppers,LR,nll,flipped,15,7.226342333
+Online Shoppers,LR,brier,original,5,1.987598600
+Online Shoppers,LR,brier,flipped,15,2.140960333
+Online Shoppers,LightGBM,nll,original,5,5.633544800
+Online Shoppers,LightGBM,nll,flipped,15,4.430624000
+Online Shoppers,LightGBM,brier,original,5,1.441274600
+Online Shoppers,LightGBM,brier,flipped,15,1.301764267
+Credit Default,LR,nll,original,5,6.760992600
+Credit Default,LR,nll,flipped,15,6.616619600
+Credit Default,LR,brier,original,5,2.155464800
+Credit Default,LR,brier,flipped,15,2.703129600
+Credit Default,LightGBM,nll,original,5,5.420766400
+Credit Default,LightGBM,nll,flipped,15,4.816860000
+Credit Default,LightGBM,brier,original,5,1.909606400
+Credit Default,LightGBM,brier,flipped,15,1.795181600
+Diabetes 130,LR,nll,original,5,9.395074200
+Diabetes 130,LR,nll,flipped,15,7.304454533
+Diabetes 130,LR,brier,original,5,2.273452600
+Diabetes 130,LR,brier,flipped,15,2.228990267
+Diabetes 130,LightGBM,nll,original,5,2.584699400
+Diabetes 130,LightGBM,nll,flipped,15,1.868544000
+Diabetes 130,LightGBM,brier,original,5,0.598259000
+Diabetes 130,LightGBM,brier,flipped,15,0.536331000

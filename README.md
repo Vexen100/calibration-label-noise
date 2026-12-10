@@ -19,19 +19,23 @@ requirements.txt     Dependencies for the source excerpts (optional)
 LICENSE              MIT licence for software
 LICENSE-DATA.md      CC BY 4.0 for original data and documentation
 NOTICE.md            Attribution and licence scope
+CITATION.cff         Citation metadata (software licence only)
 SHA256SUMS           File integrity checks
 ```
+
+## Additional aggregate verification (version 1.1.0)
+
+Run all checks with one command: `python -I -B experiments/check_all.py`. The two additional CSV files contain coarse pooled contributions, not individual conditions. They support re-aggregation of 39 further printed positions (T5 raw, T6, T8), in addition to the 102 cells from calibrated-loss scores. See [secondary results](docs/secondary_results.md) and [claim-to-file map](docs/check_map.md). Historical model training is still not reproducible from this release. The notebook runs the same complete check. Numerical plot inputs for Figures 2–3 can be regenerated with `python -I -B experiments/export_figure_data.py --check` (verification mode).
 
 ## Quick start
 
 No dependencies or downloads are required to check the saved aggregate results. From the repository root, using Python 3.10 or later:
 
 ```bash
-python -I -B experiments/verify_files.py
-python -I -B experiments/analysis.py
+python -I -B experiments/check_all.py
 ```
 
-The scripts should report `PASS` for the file manifest and aggregate checks. The main results are NLL contrast about −0.001110 (73 negative out of 90), Brier contrast about +0.0000568 (43 negative out of 90), and higher absolute NLL and Brier losses for SMOTENC in 120/120 matched comparisons. An optional notebook, `experiments/experiments_process.ipynb`, runs the same analysis. See [results documentation](docs/results.md) for what is and is not checked.
+The scripts should report `PASS` for the file manifest and aggregate checks. The main results are NLL contrast about −0.001110 (73 negative out of 90), Brier contrast about +0.0000568 (43 negative out of 90), and higher absolute NLL and Brier losses for SMOTENC in 120/120 matched comparisons. The optional notebook `experiments/experiments_process.ipynb` runs all checks. See [results documentation](docs/results.md) for what is and is not checked.
 
 ## Datasets and implementation
 

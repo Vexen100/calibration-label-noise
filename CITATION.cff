@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the supplementary research materials and the manuscript title. No journal DOI has been assigned."
+title: "Calibration-set label flips and class-imbalance treatments"
+authors:
+  - family-names: Oleinikov
+    given-names: "I. Y."
+repository-code: "https://github.com/Vexen100/calibration-label-noise"
+type: software
+license: MIT
+version: "1.1.0"

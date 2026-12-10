@@ -6,3 +6,7 @@
 - `experiments/leave_one_dataset_out.csv`: descriptive means after excluding each dataset, not validation on an independent dataset.
 
 The supplied script verifies all 90 primary contrasts per metric, 102 numerical cells in Tables 5 and 7 (all calibrated-loss cells and contrasts in Table 5, all cells in Table 7), subgroup means, sample SDs and sign counts, 11 coarse histogram frequencies, and 8 leave-one-dataset-out means. It also checks selected algebraic relationships in published controls/diagnostics. It does not recompute predictions, NLL from raw predictions, ECE from individual data, model fits, or all source-dependent cells. Values are rounded, so full-precision historical floating-point outputs need not be identical. No new experiment or uncertainty test is implied.
+
+Version 1.1.0 adds separate pooled historical inputs and a further verification script; see [secondary results](secondary_results.md) and [claim-to-file map](check_map.md). The preceding paragraph describes the original `analysis.py` scope and remains valid.
+
+`export_figure_data.py --check` reproduces 24 Figure 2 points and 12 Figure 3 sign groups from the previously published rounded losses. The new CSV files are numerical plot inputs, not original unrounded predictions or rendered image files.

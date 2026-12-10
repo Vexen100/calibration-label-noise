@@ -1,0 +1,13 @@
+dataset,learner,metric,negative,zero,positive,n
+Online Shoppers,LR,nll,12,0,3,15
+Online Shoppers,LR,brier,3,0,12,15
+Online Shoppers,LightGBM,nll,11,0,4,15
+Online Shoppers,LightGBM,brier,10,0,5,15
+Credit Default,LR,nll,11,0,4,15
+Credit Default,LR,brier,0,0,15,15
+Credit Default,LightGBM,nll,10,0,5,15
+Credit Default,LightGBM,brier,9,0,6,15
+Diabetes 130,LR,nll,15,0,0,15
+Diabetes 130,LR,brier,9,0,6,15
+Diabetes 130,LightGBM,nll,14,0,1,15
+Diabetes 130,LightGBM,brier,12,0,3,15

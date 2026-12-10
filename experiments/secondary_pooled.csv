@@ -1,0 +1,7 @@
+method,learner,n_original,n_flipped,sum_raw_nll,nll_flip_vs_constant_lt,nll_flip_vs_constant_eq,nll_flip_vs_constant_gt,bs_flip_vs_constant_lt,bs_flip_vs_constant_eq,bs_flip_vs_constant_gt,nll_original_vs_raw_lt,nll_original_vs_raw_eq,nll_original_vs_raw_gt,nll_flip_vs_raw_lt,nll_flip_vs_raw_eq,nll_flip_vs_raw_gt,sum_ece10_original,sum_ece10_flipped,sum_ece5_original,sum_ece5_flipped,sum_abs_bias_flipped,ece10_increased_count,ece5_increased_count,positive_bias_flipped_count
+None,LR,15,45,5.878372933,28,0,17,27,0,18,6,0,9,0,0,45,0.203297225,3.326174786,0.157809281,3.301129165,3.033665357,45,45,45
+None,LightGBM,15,45,5.943293457,26,0,19,25,0,20,13,0,2,0,0,45,0.197935553,3.419090684,0.161071658,3.386312312,3.054154304,45,45,45
+CW,LR,15,45,9.286260575,28,0,17,27,0,18,15,0,0,45,0,0,0.209069923,3.321222942,0.161294404,3.297069153,3.032611520,45,45,45
+CW,LightGBM,15,45,8.692384326,25,0,20,25,0,20,15,0,0,45,0,0,0.208847812,3.473414215,0.181213118,3.408362755,3.053545202,45,45,45
+SMOTENC,LR,15,45,9.098751910,25,0,20,25,0,20,15,0,0,45,0,0,0.212370391,3.365244643,0.172023383,3.314989003,3.013896734,45,45,45
+SMOTENC,LightGBM,15,45,6.930453346,17,0,28,16,0,29,15,0,0,15,0,30,0.192962375,3.385789292,0.158494925,3.345864844,3.040918142,45,45,45
