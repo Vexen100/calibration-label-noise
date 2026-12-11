@@ -66,6 +66,19 @@ def main():
         need(ok, f'published cell mismatch: {key}: {x} vs {p}')
         verified.add(key)
 
+    # Validate the complete LODO schema and unique key set before comparisons.
+    lodo_cols = ('excluded_dataset', 'mean_I_NLL_nats_per_record', 'mean_I_BS')
+    with (HERE / 'leave_one_dataset_out.csv').open(encoding='utf-8', newline='') as f:
+        reader = csv.DictReader(f)
+        need(tuple(reader.fieldnames or ()) == lodo_cols, 'leave-one-dataset-out header')
+        lodo = list(reader)
+    need(len(lodo) == 1 + len(DATASETS), 'leave-one-dataset-out row count')
+    need(all(tuple(row) == lodo_cols and all(row[k] not in (None, '') for k in lodo_cols)
+             for row in lodo), 'leave-one-dataset-out schema')
+    lodo_keys = [row['excluded_dataset'] for row in lodo]
+    need(len(set(lodo_keys)) == len(lodo_keys) and set(lodo_keys) == {'None', *DATASETS},
+         'leave-one-dataset-out key set')
+    lodo_checked = 0
     contrasts={}
     for j,metric in enumerate(METRICS):
         label = 'NLL' if j==0 else 'BS'
@@ -101,11 +114,16 @@ def main():
             need(count==int(h['count']),f'histogram mismatch {h}')
         need(sum(int(h['count']) for h in hist)==90,'histogram total')
         # Leave one dataset out; table uses 'None' for the pooled result.
-        for row in read('leave_one_dataset_out.csv'):
+        for row in lodo:
             ex=row['excluded_dataset']
             val=mean(x for b,x in contrast.items() if b[0]!=ex)
             col='mean_I_NLL_nats_per_record' if j==0 else 'mean_I_BS'
-            need(round_agrees(val,row[col]),f'leave-one-dataset-out {ex} {metric}')
+            expected_value = D(row[col])
+            # Archived LODO means use seven decimal places; input formatting
+            # must not relax the rounding tolerance.
+            need(expected_value.is_finite() and abs(val - expected_value) <= D('0.000000052'),
+                 f'leave-one-dataset-out {ex} {metric}')
+            lodo_checked += 1
     nd,ni=contrasts['nll']; bd,bi=contrasts['brier']
     # Table 7A: dataset, classifier and overall summaries.
     groups=[('Источник: '+ds,[b for b in PAIRS if b[0]==ds]) for ds in DATASETS]
@@ -140,7 +158,8 @@ def main():
         r=D(cells[8,a,'R, %'])
         need(100*(bias-half)/(ece+half)<=r+D('0.05') and 100*(bias+half)/(ece-half)>=r-D('0.05'),f'rounded ratio {a}')
         verified.add((8,a,'R, %'))
-    print(f'PASS: {core} Table 5/7 cells recalculated from saved losses, {len(verified)-core} printed arithmetic checks, 11 histogram bins, 8 leave-one-dataset-out means. Remaining printed entries inventoried, not independently reconstructed by this public-facing script.')
+    need(lodo_checked == (1 + len(DATASETS))*len(METRICS), 'leave-one-dataset-out coverage')
+    print(f'PASS: {core} Table 5/7 cells recalculated from saved losses, {len(verified)-core} printed arithmetic checks, 11 histogram bins, {lodo_checked} leave-one-dataset-out means. Remaining printed entries inventoried, not independently reconstructed by this public-facing script.')
     for ds,sp in product(DATASETS,SPLITS):
         # Descriptive subgroup, not an independent experiment or significance test.
         need(len([k for k in PAIRS if k[0]==ds and k[1]==sp])==6,'dataset/split structure')
