@@ -23,9 +23,14 @@ def need(condition, message):
         raise ValueError(message)
 
 
-def read(name):
+def read(name, columns):
     with (HERE / name).open(encoding='utf-8', newline='') as f:
-        return list(csv.DictReader(f))
+        reader = csv.DictReader(f, strict=True)
+        need(tuple(reader.fieldnames or ()) == columns, f'{name}: CSV header')
+        rows = list(reader)
+    need(all(tuple(row) == columns and all(row[k] not in (None, '') for k in columns)
+             for row in rows), f'{name}: CSV row schema')
+    return rows
 
 
 def mean(values):
@@ -39,22 +44,35 @@ def sd(values):
     return (sum((x-m)**2 for x in values)/(len(values)-1)).sqrt()
 
 
-def round_agrees(value, printed, margin=D('0.000000002')):
+def round_agrees(value, printed, places, margin=D('0.000000002')):
     printed = D(printed)
-    unit = D(1).scaleb(printed.as_tuple().exponent)
-    return abs(value - printed) <= unit/2 + margin
+    unit = D(1).scaleb(-places)
+    return printed.is_finite() and abs(value - printed) <= unit/2 + margin
+
+
+def table_places(t, g, m):
+    # Precision of the manuscript tables, independent of input formatting.
+    if t == 2 and m == 'π, %':
+        return 2
+    if t == 5:
+        return 7 if g.startswith(('D BS,', 'I BS vs None,')) else 6
+    if t == 6:
+        return 6
+    if t == 7:
+        return 4 if m == 'I(BS)' and ' / ' not in g else 3
+    raise ValueError(f'Unspecified table precision: {(t,g,m)}')
 
 
 def main():
-    records = read('results.csv')
     keycols = ('dataset', 'split', 'learner', 'method', 'calibration')
+    records = read('results.csv', keycols + METRICS)
     expected = set(product(DATASETS, SPLITS, LEARNERS, METHODS, STATES))
     need(len(records)==360 and tuple(records[0])==keycols+METRICS, 'result schema')
     values={tuple(r[k] for k in keycols): tuple(D(r[m]) for m in METRICS) for r in records}
     need(len(values)==360 and set(values)==expected, 'result grid')
     need(all(x.is_finite() and x>=0 for r in values.values() for x in r), 'nonfinite or negative loss')
     need(all(v[1]<=1 for v in values.values()), 'Brier range')
-    printed=read('published_tables.csv')
+    printed=read('published_tables.csv', ('table', 'group', 'measure', 'value'))
     cells={(int(r['table']),r['group'],r['measure']):r['value'] for r in printed}
     need(len(cells)==len(printed)==168, 'printed cell inventory')
     need(Counter(k[0] for k in cells)=={2:12,4:15,5:33,6:18,7:72,8:18}, 'table coverage')
@@ -62,22 +80,19 @@ def main():
 
     def compare(t,g,m,x,margin=D('0.000000002')):
         key=(t,g,m); p=cells[key]
-        ok=(p==x) if isinstance(x,str) else round_agrees(x,p,margin)
+        ok=(p==x) if isinstance(x,str) else round_agrees(x,p,table_places(t,g,m),margin)
         need(ok, f'published cell mismatch: {key}: {x} vs {p}')
         verified.add(key)
 
     # Validate the complete LODO schema and unique key set before comparisons.
     lodo_cols = ('excluded_dataset', 'mean_I_NLL_nats_per_record', 'mean_I_BS')
-    with (HERE / 'leave_one_dataset_out.csv').open(encoding='utf-8', newline='') as f:
-        reader = csv.DictReader(f)
-        need(tuple(reader.fieldnames or ()) == lodo_cols, 'leave-one-dataset-out header')
-        lodo = list(reader)
+    lodo = read('leave_one_dataset_out.csv', lodo_cols)
     need(len(lodo) == 1 + len(DATASETS), 'leave-one-dataset-out row count')
-    need(all(tuple(row) == lodo_cols and all(row[k] not in (None, '') for k in lodo_cols)
-             for row in lodo), 'leave-one-dataset-out schema')
     lodo_keys = [row['excluded_dataset'] for row in lodo]
     need(len(set(lodo_keys)) == len(lodo_keys) and set(lodo_keys) == {'None', *DATASETS},
          'leave-one-dataset-out key set')
+    histogram = read('histogram.csv', ('metric', 'scale', 'left', 'right', 'count'))
+    need(Counter(r['metric'] for r in histogram) == {'nll': 5, 'brier': 6}, 'histogram metric coverage')
     lodo_checked = 0
     contrasts={}
     for j,metric in enumerate(METRICS):
@@ -105,10 +120,11 @@ def main():
             need(pct.quantize(D('0.01'))==D('5.19'),'relative change')
             print(f'NLL relative reduction in mean deterioration: {pct:.2f}%')
         # Coarse histogram frequencies of scaled paired contrasts.
-        hist=[r for r in read('histogram.csv') if r['metric']==metric]
+        hist=[r for r in histogram if r['metric']==metric]
         need(len(hist)==(5 if j==0 else 6), 'histogram number of bins')
         need(hist[0]['left']=='-inf' and hist[-1]['right']=='inf' and all(a['right']==b['left'] for a,b in zip(hist,hist[1:])), 'histogram boundaries')
         for h in hist:
+            need(D(h['left']) < D(h['right']), 'histogram interval order')
             need(h['scale']=='1000','histogram units')
             count=sum(D(h['left'])<=1000*x<D(h['right']) for x in contrast.values())
             need(count==int(h['count']),f'histogram mismatch {h}')

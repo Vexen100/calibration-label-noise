@@ -10,14 +10,27 @@ METHODS=('None','CW','SMOTENC')
 LEARNERS=('LR','LightGBM')
 def require(ok,msg):
     if not ok: raise ValueError(msg)
-def read(name):
-    with (HERE/name).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
+def read(name, columns):
+    with (HERE/name).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f,strict=True)
+        require(tuple(reader.fieldnames or ())==columns,f'{name}: CSV header')
+        rows=list(reader)
+    require(all(tuple(row)==columns and all(row[k] not in (None,'') for k in columns)
+                for row in rows),f'{name}: CSV row schema')
+    return rows
 def main():
-    rows=read('secondary_pooled.csv');require(len(rows)==6,'six groups')
+    count_prefixes=('nll_flip_vs_constant','bs_flip_vs_constant','nll_original_vs_raw','nll_flip_vs_raw')
+    columns=('method','learner','n_original','n_flipped','sum_raw_nll',
+             *(f'{p}_{s}' for p in count_prefixes for s in ('lt','eq','gt')),
+             'sum_ece10_original','sum_ece10_flipped','sum_ece5_original','sum_ece5_flipped',
+             'sum_abs_bias_flipped','ece10_increased_count','ece5_increased_count','positive_bias_flipped_count')
+    rows=read('secondary_pooled.csv',columns);require(len(rows)==6,'six groups')
     require(Counter((r['method'],r['learner']) for r in rows)==Counter((a,l) for a in METHODS for l in LEARNERS),'group inventory')
-    loss=read('results.csv');require(len(loss)==360,'loss inventory')
-    cells={(int(r['table']),r['group'],r['measure']):r['value'] for r in read('published_tables.csv')}
-    controls=read('constant_control_pooled.csv');require(len(controls)==1 and controls[0]['n_partitions']=='15','control inventory')
+    loss=read('results.csv',('dataset','split','learner','method','calibration','nll','brier'));require(len(loss)==360,'loss inventory')
+    printed=read('published_tables.csv',('table','group','measure','value'))
+    cells={(int(r['table']),r['group'],r['measure']):r['value'] for r in printed}
+    require(len(cells)==len(printed)==168,'printed cell inventory')
+    controls=read('constant_control_pooled.csv',('n_partitions','sum_nll','sum_bs'));require(len(controls)==1 and controls[0]['n_partitions']=='15','control inventory')
     c=controls[0]; const_nll=D(c['sum_nll'])/15; const_bs=D(c['sum_bs'])/15
     require(const_nll>0 and 0<=const_bs<=1,'constant losses')
     seen=set()
@@ -25,8 +38,10 @@ def main():
         k=t,g,m; printed=cells[k]
         if isinstance(x,str):require(x==printed,f'{k}: {x} != {printed}')
         else:
-            y=D(printed); unit=D(1).scaleb(y.as_tuple().exponent)
-            require(abs(x-y)<=unit/2+D('0.000000002'),f'{k}: {x} != {printed}')
+            # Precision of the manuscript tables, independent of input formatting.
+            places=6 if t in (5,6) else (1 if m=='R, %' else 5)
+            y=D(printed); unit=D(1).scaleb(-places)
+            require(y.is_finite() and abs(x-y)<=unit/2+D('0.000000002'),f'{k}: {x} != {printed}')
         seen.add(k);print(f'T{t} | {g} | {m}: {x} (printed {printed})')
     counts=[('nll_flip_vs_constant',45,'NLL инв. < конст. TRAIN',90),('bs_flip_vs_constant',45,'BS инв. < конст. TRAIN',90),('nll_original_vs_raw',15,'NLL исход. < сырого',30),('nll_flip_vs_raw',45,'NLL инв. < сырого',90)]
     for r in rows:
