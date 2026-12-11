@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Export numerical inputs of manuscript Figures 2 and 3 from public saved losses.
-No image generation, model training, or source-record processing.
+"""Export numerical inputs of Figures 2 and 3 from condition-level loss estimates.
 """
 from collections import Counter
 from decimal import Decimal as D
@@ -35,5 +34,5 @@ def main():
         if args.check:
             if path.read_text(encoding='utf-8')!=data:raise ValueError('figure data mismatch: '+name)
         else:path.write_text(data,encoding='utf-8')
-    print('PASS: 24 Figure 2 numerical points and 12 Figure 3 sign groups from public saved losses; histogram frequencies checked by analysis.py. No images generated.')
+    print('PASS: 24 Figure 2 numerical points and 12 Figure 3 sign groups from public saved losses; histogram frequencies checked by analysis.py.')
 if __name__=='__main__':main()

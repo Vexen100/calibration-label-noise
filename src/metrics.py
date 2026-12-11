@@ -1,4 +1,4 @@
-"""Selected score and probability-validation functions from the archived implementation."""
+"""Probability validation, clipping and logarithmic loss."""
 import math
 import numpy as np
 from .nominal import require

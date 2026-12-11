@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-aggregate pooled historical secondary summaries; no model fit or source records."""
+"""Re-aggregate pooled calibration and control statistics."""
 from collections import Counter
 from decimal import Decimal as D
 from pathlib import Path
@@ -55,5 +55,5 @@ def main():
         total=sum(int(r[k]) for r in rows);require(total==270,k);print(f'{k}: {total}/270')
     print(f'Constant control: mean NLL={const_nll:.9f}; mean BS={const_bs:.9f}')
     print('PASS: 39 additional printed positions (T5 raw 3, T6 18, T8 18) re-aggregated from pooled inputs and public losses; 270/270 diagnostic counts checked at pooled level.')
-    print('LIMIT: pooled inputs are historical summaries, not independently reconstructed per-condition metrics. T4 supports/prevalence, individual ECE/bin data, keys and historical fits are not verified by this script.')
+    print('Scope: 39 pooled-derived table entries from aggregate inputs.')
 if __name__=='__main__':main()

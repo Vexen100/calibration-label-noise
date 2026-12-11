@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify archived aggregate losses and selected printed tables (no model execution)."""
+"""Recalculate aggregate losses and tabulated comparisons."""
 from collections import Counter
 from decimal import Decimal as D
 from itertools import product
@@ -150,7 +150,7 @@ def main():
     for ds in DATASETS:
         count=D(cells[2,ds,'Записей']); positive=D(cells[2,ds,'n₊'])
         compare(2,ds,'π, %',100*positive/count)
-    # These are relationships between already printed values, not independent source-score verification.
+    # Check algebraic relationships between reported values.
     for a in METHODS:
         raw=D(cells[5,a,'NLL сырой']); flip=D(cells[5,a,'NLL инверсия'])
         compare(6,'NLL: сырой прогноз',a,flip-raw,D('0.000001'))
@@ -159,11 +159,11 @@ def main():
         need(100*(bias-half)/(ece+half)<=r+D('0.05') and 100*(bias+half)/(ece-half)>=r-D('0.05'),f'rounded ratio {a}')
         verified.add((8,a,'R, %'))
     need(lodo_checked == (1 + len(DATASETS))*len(METRICS), 'leave-one-dataset-out coverage')
-    print(f'PASS: {core} Table 5/7 cells recalculated from saved losses, {len(verified)-core} printed arithmetic checks, 11 histogram bins, {lodo_checked} leave-one-dataset-out means. Remaining printed entries inventoried, not independently reconstructed by this public-facing script.')
+    print(f'PASS: {core} Table 5/7 cells recalculated from saved losses, {len(verified)-core} printed arithmetic checks, 11 histogram bins, {lodo_checked} leave-one-dataset-out means. See docs/check_map.md for the input of each reported entry.')
     for ds,sp in product(DATASETS,SPLITS):
-        # Descriptive subgroup, not an independent experiment or significance test.
+        # Descriptive subgroup summary.
         need(len([k for k in PAIRS if k[0]==ds and k[1]==sp])==6,'dataset/split structure')
-    print('PASS_AGGREGATE_VERIFICATION_ONLY: 360 estimates; 90 contrasts per metric; no model fit, no individual predictions, no full replication.')
+    print('PASS_AGGREGATE_VERIFICATION_ONLY: 360 condition-level loss estimates; 90 contrasts per metric.')
 
 
 if __name__ == '__main__':

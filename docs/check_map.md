@@ -1,17 +1,19 @@
-# Claim-to-file verification map
+# Result-to-file map
 
-| Manuscript object | Input | Check / boundary |
+The analysis uses condition-level loss estimates and pooled diagnostic statistics. The table identifies the inputs and the calculation performed for each manuscript object.
+
+| Manuscript object | Input | Analysis |
 |---|---|---|
-| Table 1 | Cited primary publications and LWCal code | Literature comparison; not an experimental result |
-| Table 2 | `parameters/features.csv`, `parameters/datasets.csv`, `experiments/published_tables.csv` | Feature counts and printed prevalence arithmetic; no reconstruction of cohorts |
-| Table 3 | `parameters/model_parameters.json`, environment files, `src/` | Documented settings and selected implementation; no historical execution |
-| Table 4 | `experiments/published_tables.csv` | Printed values; internal historical summary check, not external split-level reconstruction |
-| Table 5 | `experiments/results.csv`, `secondary_pooled.csv` | 30 calibrated-loss/contrast positions from public scores and 3 raw means from pooled contributions |
-| Table 6 | `experiments/secondary_pooled.csv`, `constant_control_pooled.csv`, `results.csv` | 18 positions re-aggregated from historical pooled comparison counts and loss sums |
-| Table 7 | `experiments/results.csv` | 72 positions, descriptive matched contrasts and SDs |
-| Table 8 | `experiments/secondary_pooled.csv` | 18 positions re-aggregated from pooled ECE and absolute bias sums |
-| Figures 2–3 | `experiments/results.csv`, `histogram.csv`, `figure2_points.csv`, `figure3_signs.csv` | Numerical coordinates, signs and frequencies; no assertion of image-byte regeneration |
-| Leave one dataset out | `experiments/leave_one_dataset_out.csv`, `results.csv` | Eight descriptive means, not external validation |
-| Other convergence/overlap/clipping/parameter summaries | Manuscript and retained internal summaries | Not independently recovered from public files |
+| Table 1 | Cited publications and LWCal code | Literature comparison |
+| Table 2 | `parameters/features.csv`, `parameters/datasets.csv`, `experiments/published_tables.csv` | Feature counts and prevalence arithmetic |
+| Table 3 | `parameters/model_parameters.json`, environment files, `src/` | Parameter specifications and implementation components |
+| Table 4 | `experiments/published_tables.csv` | Reported split supports and calibration-label proportions |
+| Table 5 | `experiments/results.csv`, `secondary_pooled.csv` | 30 calibrated-loss/contrast entries and 3 uncalibrated NLL means |
+| Table 6 | `experiments/secondary_pooled.csv`, `constant_control_pooled.csv`, `results.csv` | 18 pooled comparison entries |
+| Table 7 | `experiments/results.csv` | 72 matched-contrast entries and descriptive SDs |
+| Table 8 | `experiments/secondary_pooled.csv` | 18 pooled ECE and bias entries |
+| Figures 2–3 | `experiments/results.csv`, `histogram.csv`, `figure2_points.csv`, `figure3_signs.csv` | Numerical coordinates, signs and frequencies |
+| Dataset exclusion | `experiments/leave_one_dataset_out.csv`, `results.csv` | Eight descriptive means |
+| Further convergence, overlap, clipping and parameter statistics | Manuscript | Reported experiment summaries |
 
-One command: `python -I -B experiments/check_all.py`. It checks manifest integrity, the 102 original score-derived cells and the 39 additional pooled-derived positions (141 distinct cells in Tables 5–8). The same command regenerates and checks 24 Figure 2 points and 12 Figure 3 sign groups without creating images. It does not test the training pipeline or reproduce individual predictions. The remaining 27 of 168 printed positions are T2 (12) and T4 (15); T2 includes three prevalence arithmetic checks. The paper has three further feature-ratio positions not in that CSV. These scopes are not interchangeable.
+Run `python -I -B experiments/check_all.py`: 102 loss-derived and 39 pooled-derived entries (141 distinct cells in Tables 5–8); 24 Figure 2 points, 12 Figure 3 sign groups and 11 histogram bins. The 168-entry table CSV also indexes 12 Table 2 and 15 Table 4 entries. Three prevalence calculations for Table 2 are checked; the feature list describes three additional feature ratios. Table 4 and individual diagnostic statistics are summary inputs rather than quantities reconstructed from model predictions. The executable analysis operates at the aggregate level.

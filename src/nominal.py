@@ -1,4 +1,4 @@
-"""P10 candidate, pure TRAIN state plus fixed encoding of GENERATED_ONLY fixtures."""
+"""Training-set preprocessing and fixed categorical encoding."""
 from dataclasses import dataclass
 
 import numpy as np

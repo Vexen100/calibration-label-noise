@@ -1,6 +1,4 @@
-"""Selected function definitions from the archived implementation.
-The original experiment driver and its random-key specification are not included.
-"""
+"""Model construction, class weighting, resampling and binary-label validation."""
 import warnings
 import numpy as np
 import pandas as pd

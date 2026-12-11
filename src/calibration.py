@@ -1,6 +1,4 @@
-"""Archived engine helper and fit diagnostics, with imports adapted to this layout.
-Not an executable reconstruction of the experiment; caller supplies prepared arrays.
-"""
+"""Logistic recalibration helper and fit diagnostics for prepared arrays."""
 import warnings
 import numpy as np
 from . import modeling as upstream

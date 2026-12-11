@@ -1,1 +1,1 @@
-"""Selected scientific implementation components; no experiment entry point."""
+"""Scientific implementation components for the comparative study."""

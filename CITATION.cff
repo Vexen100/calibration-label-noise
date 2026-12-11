@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the supplementary research materials and the manuscript title. No journal DOI has been assigned."
+message: "Please cite these research materials using the version and commit used."
 title: "Calibration-set label flips and class-imbalance treatments"
 authors:
   - family-names: Oleinikov
