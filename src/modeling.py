@@ -52,7 +52,7 @@ def oversample_train(X:pd.DataFrame,y,catidx,seed):
 
 
 def model_for(learner,seed):
-    # v4 P05: seeded base LR uses cap 10000; seed=None is the existing P12 Platt path.
+    # Base logistic regression uses 10,000 iterations; logistic recalibration uses 2,000.
     if learner=='LR':return LogisticRegression(C=1,solver='lbfgs',l1_ratio=0.,max_iter=2000 if seed is None else 10000,tol=1e-6,random_state=seed)
     if learner=='LGBM':return LGBMClassifier(objective='binary',n_estimators=300,learning_rate=.05,num_leaves=31,min_child_samples=20,n_jobs=1,deterministic=True,force_col_wise=True,random_state=seed,verbosity=-1,subsample=1.,colsample_bytree=1.)
     raise ContractError('UNKNOWN_LEARNER',learner)

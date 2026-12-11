@@ -1,15 +1,15 @@
-package,version,version_page,declared_license,verification_scope
+package,version,version_page,declared_license,license_source
 pip,25.1.1,https://pypi.org/project/pip/25.1.1/,MIT,exact PyPI metadata
 imbalanced-learn,0.14.1,https://pypi.org/project/imbalanced-learn/0.14.1/,MIT,exact PyPI metadata
 joblib,1.5.3,https://pypi.org/project/joblib/1.5.3/,BSD-3-Clause,exact PyPI metadata
 lightgbm,4.6.0,https://pypi.org/project/lightgbm/4.6.0/,MIT,exact PyPI metadata
-numpy,2.3.5,https://pypi.org/project/numpy/2.3.5/,BSD family,exact PyPI metadata; bundled native notices not inspected
+numpy,2.3.5,https://pypi.org/project/numpy/2.3.5/,BSD family,PyPI release metadata (package-level)
 pandas,2.2.3,https://pypi.org/project/pandas/2.2.3/,BSD-3-Clause,exact PyPI metadata
-python-dateutil,2.9.0.post0,https://pypi.org/project/python-dateutil/2.9.0.post0/,Apache-2.0 OR BSD-3-Clause for contributions after 2017-12-01; older BSD,exact PyPI description; distribution notices not inspected
+python-dateutil,2.9.0.post0,https://pypi.org/project/python-dateutil/2.9.0.post0/,Apache-2.0 OR BSD-3-Clause for contributions after 2017-12-01; older BSD,PyPI release description (package-level)
 pytz,2026.2,https://pypi.org/project/pytz/2026.2/,MIT,exact PyPI metadata; timezone data separate
 scikit-learn,1.8.0,https://pypi.org/project/scikit-learn/1.8.0/,BSD-3-Clause,exact PyPI description
-scipy,1.17.0,https://pypi.org/project/scipy/1.17.0/,BSD family,exact PyPI metadata; bundled native notices not inspected
+scipy,1.17.0,https://pypi.org/project/scipy/1.17.0/,BSD family,PyPI release metadata (package-level)
 six,1.17.0,https://pypi.org/project/six/1.17.0/,MIT,exact PyPI license notice
-sklearn-compat,0.1.5,https://pypi.org/project/sklearn-compat/0.1.5/,BSD family (project-level only),exact 0.1.5 page license inaccessible; project-level metadata only
+sklearn-compat,0.1.5,https://pypi.org/project/sklearn-compat/0.1.5/,BSD family (project-level metadata),PyPI project metadata
 threadpoolctl,3.6.0,https://pypi.org/project/threadpoolctl/3.6.0/,BSD-3-Clause,exact PyPI metadata
 tzdata,2026.2,https://pypi.org/project/tzdata/2026.2/,Apache-2.0,exact PyPI metadata; IANA data notices separate

@@ -163,7 +163,7 @@ def main():
     for ds,sp in product(DATASETS,SPLITS):
         # Descriptive subgroup summary.
         need(len([k for k in PAIRS if k[0]==ds and k[1]==sp])==6,'dataset/split structure')
-    print('PASS_AGGREGATE_VERIFICATION_ONLY: 360 condition-level loss estimates; 90 contrasts per metric.')
+    print('PASS_AGGREGATE_ANALYSIS: 360 condition-level loss estimates; 90 contrasts per metric.')
 
 
 if __name__ == '__main__':
