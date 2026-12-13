@@ -2,12 +2,19 @@
 """Re-aggregate pooled calibration and control statistics."""
 from collections import Counter
 from decimal import Decimal as D
+from itertools import product
 from pathlib import Path
 import csv
 
 HERE=Path(__file__).resolve().parent
 METHODS=('None','CW','SMOTENC')
 LEARNERS=('LR','LightGBM')
+DATASETS=('Online Shoppers','Credit Default','Diabetes 130')
+SPLITS=('S01','S02','S03','S04','S05')
+STATES=('original','flip1','flip2','flip3')
+EPS=D('0.000001')
+# Pooled sums are supplied to nine decimal places. Allow at most two last-place units.
+SUM_TOL=D('0.000000002')
 def require(ok,msg):
     if not ok: raise ValueError(msg)
 def read(name, columns):
@@ -26,13 +33,24 @@ def main():
              'sum_abs_bias_flipped','ece10_increased_count','ece5_increased_count','positive_bias_flipped_count')
     rows=read('secondary_pooled.csv',columns);require(len(rows)==6,'six groups')
     require(Counter((r['method'],r['learner']) for r in rows)==Counter((a,l) for a in METHODS for l in LEARNERS),'group inventory')
-    loss=read('results.csv',('dataset','split','learner','method','calibration','nll','brier'));require(len(loss)==360,'loss inventory')
+    keycols=('dataset','split','learner','method','calibration')
+    loss=read('results.csv',keycols+('nll','brier'))
+    keys=[tuple(r[k] for k in keycols) for r in loss]
+    require(len(keys)==360 and len(set(keys))==360 and set(keys)==
+            set(product(DATASETS,SPLITS,LEARNERS,METHODS,STATES)), 'loss grid')
+    require(all(D(r['nll']).is_finite() and D(r['nll'])>=0 and
+                D(r['brier']).is_finite() and 0<=D(r['brier'])<=1 for r in loss), 'loss domain')
     printed=read('published_tables.csv',('table','group','measure','value'))
     cells={(int(r['table']),r['group'],r['measure']):r['value'] for r in printed}
     require(len(cells)==len(printed)==168,'printed cell inventory')
     controls=read('constant_control_pooled.csv',('n_partitions','sum_nll','sum_bs'));require(len(controls)==1 and controls[0]['n_partitions']=='15','control inventory')
-    c=controls[0]; const_nll=D(c['sum_nll'])/15; const_bs=D(c['sum_bs'])/15
-    require(const_nll>0 and 0<=const_bs<=1,'constant losses')
+    c=controls[0]; nll_sum=D(c['sum_nll']); bs_sum=D(c['sum_bs'])
+    # With identical clipped probabilities and binary labels, squared error <= log loss
+    # pointwise, and log loss <= -ln(EPS). Both sums use the same 15 partitions.
+    require(nll_sum.is_finite() and bs_sum.is_finite() and
+            0<nll_sum<=-D(15)*EPS.ln()+SUM_TOL and 0<=bs_sum<=15 and
+            bs_sum<=nll_sum+SUM_TOL, 'constant losses joint domain')
+    const_nll=nll_sum/15; const_bs=bs_sum/15
     seen=set()
     def compare(t,g,m,x):
         k=t,g,m; printed=cells[k]
@@ -49,6 +67,10 @@ def main():
         require(D(r['sum_raw_nll']).is_finite() and D(r['sum_raw_nll'])>=0,'raw loss sum')
         for prefix,n,_,_ in counts:
             a=[int(r[f'{prefix}_{s}']) for s in ('lt','eq','gt')];require(all(x>=0 for x in a) and sum(a)==n,'sign partition')
+            # This executable checks the published fixed study, whose raw comparisons
+            # explicitly report no ties. Not a general prohibition on equal scores.
+            if prefix in ('nll_original_vs_raw','nll_flip_vs_raw'):
+                require(a[1]==0,'published raw comparisons: no ties')
         for suffix,n in [('original',15),('flipped',45)]:
             v5=D(r[f'sum_ece5_{suffix}']);v10=D(r[f'sum_ece10_{suffix}']);require(0<=v5<=v10<=n,'ECE order/range')
         require(0<=D(r['sum_abs_bias_flipped'])<=D(r['sum_ece5_flipped']),'bias order/range')

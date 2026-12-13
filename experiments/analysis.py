@@ -14,6 +14,10 @@ LEARNERS = ('LR', 'LightGBM')
 METHODS = ('None', 'CW', 'SMOTENC')
 STATES = ('original', 'flip1', 'flip2', 'flip3')
 METRICS = ('nll', 'brier')
+T4_MEASURES = ('Мин. положит. CAL', 'Мин. положит. TEST', 'CAL исход., %',
+               'CAL инв., ожид., %', 'CAL инв., наблюд., %')
+HISTOGRAM_EDGES = {'nll': tuple(map(D, ('-inf', '-3', '-2', '-1', '0', 'inf'))),
+                   'brier': tuple(map(D, ('-inf', '-0.4', '-0.2', '0', '0.2', '0.4', 'inf')))}
 BASE = list(product(DATASETS, SPLITS, LEARNERS))
 PAIRS = list(product(DATASETS, SPLITS, LEARNERS, STATES[1:]))
 
@@ -76,6 +80,10 @@ def main():
     cells={(int(r['table']),r['group'],r['measure']):r['value'] for r in printed}
     need(len(cells)==len(printed)==168, 'printed cell inventory')
     need(Counter(k[0] for k in cells)=={2:12,4:15,5:33,6:18,7:72,8:18}, 'table coverage')
+    # Table 4 contains historical summaries, not independently reconstructed values.
+    need({k for k in cells if k[0] == 4} ==
+         {(4, ds, measure) for ds in DATASETS for measure in T4_MEASURES},
+         'Table 4 historical key set')
     verified=set()
 
     def compare(t,g,m,x,margin=D('0.000000002')):
@@ -122,7 +130,10 @@ def main():
         # Coarse histogram frequencies of scaled paired contrasts.
         hist=[r for r in histogram if r['metric']==metric]
         need(len(hist)==(5 if j==0 else 6), 'histogram number of bins')
-        need(hist[0]['left']=='-inf' and hist[-1]['right']=='inf' and all(a['right']==b['left'] for a,b in zip(hist,hist[1:])), 'histogram boundaries')
+        edges = HISTOGRAM_EDGES[metric]
+        # Decimal equality accepts equivalent spellings without relaxing the fixed grid.
+        need([(D(h['left']), D(h['right'])) for h in hist] == list(zip(edges, edges[1:])),
+             'histogram fixed boundaries')
         for h in hist:
             need(D(h['left']) < D(h['right']), 'histogram interval order')
             need(h['scale']=='1000','histogram units')

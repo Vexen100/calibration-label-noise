@@ -21,7 +21,14 @@ def clip(values):
 
 
 def nll_from_clipped(y, q):
-    require(len(y) == len(q) and len(y) > 0, 'SCORE_LENGTH_INVALID')
+    y = np.asarray(y)
+    q = np.asarray(q)
+    require(y.ndim == q.ndim == 1 and y.shape == q.shape and y.size > 0,
+            'SCORE_LENGTH_INVALID')
+    require(y.dtype.kind in 'biuf' and np.isin(y, (0, 1)).all(), 'LABEL_LITERAL_INVALID')
+    require(q.dtype.kind in 'iuf' and np.isfinite(q).all() and
+            ((q >= EPS) & (q <= 1-EPS)).all(), 'PROBABILITY_INVALID')
+    # A score is defined even for a one-class test vector (unlike a fit contract).
     loss = float(-np.mean(y * np.log(q) + (1 - y) * np.log1p(-q)))
     require(math.isfinite(loss) and loss >= 0, 'NLL_INVALID')
     return loss
