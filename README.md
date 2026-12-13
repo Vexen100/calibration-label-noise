@@ -6,7 +6,7 @@ Supplementary research materials by I. Y. Oleinikov for the manuscript **Changes
 
 The study compares logistic regression and LightGBM trained without imbalance correction (None), with class weighting (CW) and with SMOTENC. It examines the change in predictive loss when approximately 10% of calibration-set labels are inverted, using shared masks and fixed base predictions for each model.
 
-**Version:** 1.1.2 improves documentation and aggregate-check automation. The manuscript refers to the unchanged [1.1.1 research snapshot](https://github.com/Vexen100/calibration-label-noise/tree/ff4c184e9dcb8f833a48947d1b3473822693332d). All scientific code, parameters and numerical inputs are identical between these versions.
+**Version:** 1.1.3 adds exact routing specifications and historical aggregate evidence. The original [1.1.1 research snapshot](https://github.com/Vexen100/calibration-label-noise/tree/ff4c184e9dcb8f833a48947d1b3473822693332d) and [1.1.2 presentation snapshot](https://github.com/Vexen100/calibration-label-noise/tree/7b4073264c3818edc66a5166c76d9b4f4f7d4c47) remain available. Existing scientific code, parameters, losses and figures are unchanged.
 
 ## Main findings
 
@@ -30,7 +30,9 @@ python -I -B experiments/check_all.py
 
 A successful run ends with `PASS_ALL_AGGREGATE_CHECKS`. It verifies file integrity, 90 matched contrasts per metric, 141 numerical entries in Tables 5–8, four dataset-exclusion keys and eight corresponding means, 24 Figure 2 points, 12 Figure 3 sign groups and 11 histogram bins. See the [result-to-file map](docs/check_map.md) for what is calculated versus reported.
 
-For the exact manuscript snapshot, use `git checkout ff4c184e9dcb8f833a48947d1b3473822693332d` before running the same command. For interactive analysis, open the [Jupyter notebook](experiments/experiments_process.ipynb) from the repository root or `experiments/` in a Jupyter Python kernel.
+For the original research snapshot, use `git checkout ff4c184e9dcb8f833a48947d1b3473822693332d` before running the same command. For interactive analysis, open the [Jupyter notebook](experiments/experiments_process.ipynb) from the repository root or `experiments/` in a Jupyter Python kernel.
+
+The extended evidence also checks the 45 partition counts, 45 mask summaries, 90 uncalibrated losses and 360 condition diagnostics; see the [detailed verification](docs/secondary_results.md#detailed-historical-summaries).
 
 ## Experimental design
 
@@ -70,10 +72,10 @@ The PNGs are exact copies of the manuscript figures. The separate command `pytho
 
 ## Data, environment and scope
 
-The three source datasets are available from the UCI Machine Learning Repository through [dataset links](docs/datasets.md). The executable workflow starts from saved condition-level losses and pooled diagnostic statistics. It reproduces their aggregate analysis, not exact historical model refitting on the original partitions and masks. Table 4 contains recorded split summaries, whose identifiers are checked. The original source records are not redistributed. The implementation components use [requirements.txt](requirements.txt); the experimental Linux x86_64 CPython 3.13 environment is documented in [parameters/](parameters/).
+The three source datasets are available from the UCI Machine Learning Repository through [dataset links](docs/datasets.md). The executable workflow starts from saved condition-level losses and pooled diagnostic statistics. It reproduces their aggregate analysis, not exact historical model refitting on the original partitions and masks. Table 4 is also checked from the recorded split and mask counts. The extended evidence checks condition-level diagnostics and raw NLL. See [exact routing and optional mask regeneration](docs/protocol.md#exact-historical-routing-and-random-keys) and [detailed evidence](docs/secondary_results.md#detailed-historical-summaries). The original source records are not redistributed. The implementation components use [requirements.txt](requirements.txt); the experimental Linux x86_64 CPython 3.13 environment is documented in [parameters/](parameters/).
 
 ## Licence and citation
 
 Software: [MIT](LICENSE). Original aggregate results, figures and documentation: [CC BY 4.0](LICENSE-DATA.md). Third-party data and dependencies retain their original terms; see [NOTICE](NOTICE.md).
 
-Cite I. Y. Oleinikov, *Calibration-set label flips and class-imbalance treatments*, the version and exact commit used. See [CITATION.cff](CITATION.cff). For manuscript-specific reproducibility, cite the immutable 1.1.1 research snapshot above. Questions about the materials may be submitted through [GitHub Issues](https://github.com/Vexen100/calibration-label-noise/issues).
+Cite I. Y. Oleinikov, *Calibration-set label flips and class-imbalance treatments*, the version and exact commit used. See [CITATION.cff](CITATION.cff). For the extended evidence, cite the exact 1.1.3 commit used; for the original materials cite the 1.1.1 snapshot above. Questions about the materials may be submitted through [GitHub Issues](https://github.com/Vexen100/calibration-label-noise/issues).
