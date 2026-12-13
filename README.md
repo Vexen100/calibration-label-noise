@@ -6,7 +6,7 @@ Supplementary research materials by I. Y. Oleinikov for the manuscript **Changes
 
 The study compares logistic regression and LightGBM trained without imbalance correction (None), with class weighting (CW) and with SMOTENC. It examines the change in predictive loss when approximately 10% of calibration-set labels are inverted, using shared masks and fixed base predictions for each model.
 
-**Version:** 1.1.3 adds exact routing specifications and historical aggregate evidence. The original [1.1.1 research snapshot](https://github.com/Vexen100/calibration-label-noise/tree/ff4c184e9dcb8f833a48947d1b3473822693332d) and [1.1.2 presentation snapshot](https://github.com/Vexen100/calibration-label-noise/tree/7b4073264c3818edc66a5166c76d9b4f4f7d4c47) remain available. Existing scientific code, parameters, losses and figures are unchanged.
+**Version:** 1.1.4 adds compact summaries of fitted calibration parameters verified against retained historical artifacts. The [1.1.3 evidence snapshot](https://github.com/Vexen100/calibration-label-noise/tree/69ce076912aba6e3be1e55e13edb24721db1d615) contains the routing specifications and detailed aggregate evidence. The original [1.1.1 research snapshot](https://github.com/Vexen100/calibration-label-noise/tree/ff4c184e9dcb8f833a48947d1b3473822693332d) and [1.1.2 presentation snapshot](https://github.com/Vexen100/calibration-label-noise/tree/7b4073264c3818edc66a5166c76d9b4f4f7d4c47) remain available. Existing scientific code, parameters, losses and figures are unchanged.
 
 ## Main findings
 
@@ -32,7 +32,7 @@ A successful run ends with `PASS_ALL_AGGREGATE_CHECKS`. It verifies file integri
 
 For the original research snapshot, use `git checkout ff4c184e9dcb8f833a48947d1b3473822693332d` before running the same command. For interactive analysis, open the [Jupyter notebook](experiments/experiments_process.ipynb) from the repository root or `experiments/` in a Jupyter Python kernel.
 
-The extended evidence also checks the 45 partition counts, 45 mask summaries, 90 uncalibrated losses and 360 condition diagnostics; see the [detailed verification](docs/secondary_results.md#detailed-historical-summaries).
+The extended evidence also checks the 45 partition counts, 45 mask summaries, 90 uncalibrated losses and 360 condition diagnostics and [six calibration-parameter summaries](experiments/calibrator_summary.csv); see the [detailed verification](docs/secondary_results.md#detailed-historical-summaries).
 
 ## Experimental design
 
@@ -78,4 +78,4 @@ The three source datasets are available from the UCI Machine Learning Repository
 
 Software: [MIT](LICENSE). Original aggregate results, figures and documentation: [CC BY 4.0](LICENSE-DATA.md). Third-party data and dependencies retain their original terms; see [NOTICE](NOTICE.md).
 
-Cite I. Y. Oleinikov, *Calibration-set label flips and class-imbalance treatments*, the version and exact commit used. See [CITATION.cff](CITATION.cff). For the extended evidence, cite the exact 1.1.3 commit used; for the original materials cite the 1.1.1 snapshot above. Questions about the materials may be submitted through [GitHub Issues](https://github.com/Vexen100/calibration-label-noise/issues).
+Cite I. Y. Oleinikov, *Calibration-set label flips and class-imbalance treatments*, the version and exact commit used. See [CITATION.cff](CITATION.cff). For the extended evidence, cite the exact version and commit used; for the original materials cite the 1.1.1 snapshot above. Questions about the materials may be submitted through [GitHub Issues](https://github.com/Vexen100/calibration-label-noise/issues).

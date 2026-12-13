@@ -92,5 +92,17 @@ def main():
             rng=np.random.Generator(np.random.PCG64DXSM(seed_for('CAL_MASK',FAMILY[ds],SEED[split],int(c[-1])-1)))
             ix=np.sort(rng.choice(int(m['n_cal']),size=int(m['k']),replace=False)); h=hashlib.sha256(''.join(f'{i}\n' for i in ix).encode('ascii')).hexdigest();require(h==m['local_sha256'],'mask local positions')
         print('PASS: 45/45 regenerated local mask hashes (NumPy 2.3.5).')
-    print('Scope: saved aggregate summaries only; no source rows, native indices, fitted parameters or predictions.')
+    params=read('calibrator_summary.csv',('method','calibration'),list(itertools.product(METHODS,('original','flipped'))))
+    for (m,c),row in params.items():
+        n=int(row['n']); amin,amean,bmean=(float(row[k]) for k in ('alpha_min','alpha_mean','beta_mean'))
+        require(n==(30 if c=='original' else 90),'calibrator summary counts')
+        require(all(math.isfinite(v) for v in (amin,amean,bmean)) and 0<amin<=amean and int(row['alpha_nonpositive_count'])==0,'calibrator alpha positivity')
+        require(0<int(row['max_n_iter'])<=14,'calibrator iteration summary')
+    require(max(int(r['max_n_iter']) for r in params.values())==14,'maximum calibrator iterations')
+    for m in METHODS:
+        a,b=params[m,'original'],params[m,'flipped']
+        require(float(b['alpha_mean'])<float(a['alpha_mean']),'mean alpha direction')
+        require((float(b['beta_mean'])<float(a['beta_mean']) if m=='None' else float(b['beta_mean'])>float(a['beta_mean'])),'mean beta direction')
+    print('PASS: six historical fitted-parameter summaries; 360 positive alpha values reported, mean directions and maximum iterations verified from summaries.')
+    print('Scope: saved aggregate summaries only; no source rows, native indices, individual fitted parameters or predictions.')
 if __name__=='__main__':main()
